@@ -1,0 +1,3 @@
+# Only with --small-text. Meant for a display scale of 200% (Settings > Displays),
+# as suggested in Framework's Fedora guide for the 13 Pro. Affects all monitors.
+/org/gnome/desktop/interface/text-scaling-factor=0.8

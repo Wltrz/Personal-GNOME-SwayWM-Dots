@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# rice-lid close|open: called by Sway when the laptop lid moves.
+set -euo pipefail
+panel="${RICE_PANEL:-eDP-1}"
+case "${1:-}" in
+    close)
+        others="$(swaymsg -t get_outputs -r | python3 -c \
+            'import json,sys; print(sum(bool(o.get("active")) and o["name"] != sys.argv[1] for o in json.load(sys.stdin)))' "$panel")"
+        if [ "$others" -gt 0 ]; then swaymsg output "$panel" disable; fi
+        ;;
+    open) swaymsg output "$panel" enable ;;
+    *) echo "usage: rice-lid close|open" >&2; exit 2 ;;
+esac

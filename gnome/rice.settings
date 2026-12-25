@@ -1,0 +1,31 @@
+# GNOME profile: one "dconf-key=value" per line (value in GVariant text form).
+# These are choices made for this repo, built on your wallpaper and dark palette.
+# They are not a copy of the reference video (it was not available).
+# Edit, then run:  ./scripts/install-gnome.sh --force
+
+/org/gnome/desktop/interface/color-scheme='prefer-dark'
+/org/gnome/desktop/interface/accent-color='slate'
+/org/gnome/desktop/background/picture-uri='file://@DATA_HOME@/backgrounds/swayrice/midnight.jpg'
+/org/gnome/desktop/background/picture-uri-dark='file://@DATA_HOME@/backgrounds/swayrice/midnight.jpg'
+/org/gnome/desktop/background/picture-options='zoom'
+/org/gnome/desktop/screensaver/picture-uri='file://@DATA_HOME@/backgrounds/swayrice/midnight.jpg'
+/org/gnome/desktop/screensaver/picture-options='zoom'
+
+# Dash to Dock: floating bottom dock that hides when a window overlaps it
+/org/gnome/shell/extensions/dash-to-dock/dock-position='BOTTOM'
+/org/gnome/shell/extensions/dash-to-dock/extend-height=false
+/org/gnome/shell/extensions/dash-to-dock/dock-fixed=false
+/org/gnome/shell/extensions/dash-to-dock/intellihide=true
+/org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size=48
+
+# Liquid Glass: glass on dock, menus, quick settings, notifications and OSD
+/org/gnome/shell/extensions/liquid-glass/enable-dock-glass=true
+/org/gnome/shell/extensions/liquid-glass/enable-menu-glass=true
+/org/gnome/shell/extensions/liquid-glass/enable-quick-settings-glass=true
+/org/gnome/shell/extensions/liquid-glass/enable-notification-glass=true
+/org/gnome/shell/extensions/liquid-glass/enable-osd-glass=true
+# off: window glass and the extension's extra desktop features
+/org/gnome/shell/extensions/liquid-glass/enable-application-glass=false
+/org/gnome/shell/extensions/liquid-glass/enable-glass-clock=false
+/org/gnome/shell/extensions/liquid-glass/enable-launcher=false
+/org/gnome/shell/extensions/liquid-glass/enable-desktop-widgets=false

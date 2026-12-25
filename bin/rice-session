@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# rice-session status|logout
+#
+# A convenience wrapper around the normal login screen. It does NOT switch a
+# running session, change login settings, or bypass authentication. "logout"
+# ends this session; you then pick GNOME or Sway from the GDM gear menu.
+set -euo pipefail
+
+case "${1:-}" in
+    status)
+        echo "Current session: ${XDG_CURRENT_DESKTOP:-unknown}"
+        echo "Sessions offered to the login screen:"
+        for f in /usr/share/wayland-sessions/*.desktop; do
+            [ -e "$f" ] || continue
+            printf '  %-28s %s\n' "$(sed -n 's/^Name=//p' "$f" | head -n1)" "$f"
+        done
+        ;;
+    logout)
+        echo "Save your work first. Logging out closes all running apps."
+        read -r -p "Log out now? [y/N] " reply
+        [ "$reply" = y ] || [ "$reply" = Y ] || exit 0
+        case "${XDG_CURRENT_DESKTOP:-}" in
+            *sway*) swaymsg exit ;;
+            *GNOME*) gnome-session-quit --logout ;;
+            *) echo "Unknown session; use its own logout menu." >&2; exit 1 ;;
+        esac
+        ;;
+    *) echo "usage: rice-session status|logout" >&2; exit 2 ;;
+esac

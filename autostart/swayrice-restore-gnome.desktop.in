@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Restore GNOME look after Sway
+Comment=Puts back the GNOME theme, font and cursor settings that the Sway session changed
+Exec="@HOME@/.local/bin/rice-theme" gnome
+OnlyShowIn=GNOME;
+NoDisplay=true

@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# rice-theme sway|gnome|status
+#
+# GNOME and Sway share GSettings (dconf) and ~/.config/gtk-3.0, gtk-4.0.
+# "sway" saves the GNOME values, then applies the Sway look.
+# "gnome" puts the saved values back. Sway runs the first at login; a GNOME
+# autostart entry runs the second.
+set -euo pipefail
+
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+STATE="${XDG_STATE_HOME:-$HOME/.local/state}/swayrice/theme"
+SRC="$CONFIG_HOME/sway/rice-gtk"
+IFACE=/org/gnome/desktop/interface
+FILES=(gtk-3.0/settings.ini gtk-3.0/gtk.css gtk-4.0/settings.ini gtk-4.0/gtk.css)
+
+# The Sway look (moved here from sway/gtk-theme-snippet.conf)
+KEYS=(color-scheme gtk-theme icon-theme font-name cursor-theme cursor-size text-scaling-factor)
+VALUES=("'prefer-dark'" "'Adwaita-dark'" "'Adwaita'" "'JetBrainsMono Nerd Font 10'"
+        "'Bibata-Modern-Classic'" "30" "1.0")
+
+# Keep a copy of a live file that no longer matches the Sway source.
+keep_if_edited() {
+    local live="$CONFIG_HOME/$1" copy
+    [ -f "$live" ] || return 0
+    cmp -s "$live" "$SRC/$1" && return 0
+    copy="$STATE/previous/$(date +%Y%m%d-%H%M%S)/$1"
+    mkdir -p "$(dirname "$copy")"
+    cp -- "$live" "$copy"
+}
+
+apply_sway() {
+    local i f first=0
+    mkdir -p "$STATE"
+    if [ ! -e "$STATE/active" ]; then
+        first=1
+        : > "$STATE/keys"
+        rm -rf "$STATE/files"
+        for f in "${FILES[@]}"; do
+            if [ -e "$CONFIG_HOME/$f" ] || [ -L "$CONFIG_HOME/$f" ]; then
+                mkdir -p "$(dirname "$STATE/files/$f")"
+                cp -P -- "$CONFIG_HOME/$f" "$STATE/files/$f"
+            fi
+        done
+        touch "$STATE/active"
+    fi
+    # Save each GNOME value once, before Sway overwrites it.
+    for i in "${!KEYS[@]}"; do
+        grep -q "^${KEYS[$i]}$(printf '\t')" "$STATE/keys" ||
+            printf '%s\t%s\n' "${KEYS[$i]}" "$(dconf read "$IFACE/${KEYS[$i]}")" >> "$STATE/keys"
+    done
+    for i in "${!KEYS[@]}"; do
+        dconf write "$IFACE/${KEYS[$i]}" "${VALUES[$i]}"
+    done
+    for f in "${FILES[@]}"; do
+        [ -f "$SRC/$f" ] || continue
+        [ "$first" = 1 ] || keep_if_edited "$f"
+        mkdir -p "$(dirname "$CONFIG_HOME/$f")"
+        rm -f -- "$CONFIG_HOME/$f"
+        cp -- "$SRC/$f" "$CONFIG_HOME/$f"
+    done
+}
+
+restore_gnome() {
+    local line key old f
+    [ -e "$STATE/active" ] || return 0
+    while IFS= read -r line; do
+        key="$(printf '%s' "$line" | cut -f1)"
+        old="$(printf '%s' "$line" | cut -f2)"
+        if [ -n "$old" ]; then
+            dconf write "$IFACE/$key" "$old"
+        else
+            dconf reset "$IFACE/$key"
+        fi
+    done < "$STATE/keys"
+    for f in "${FILES[@]}"; do
+        if [ -f "$SRC/$f" ]; then
+            keep_if_edited "$f"
+            rm -f -- "$CONFIG_HOME/$f"
+        fi
+        if [ -e "$STATE/files/$f" ] || [ -L "$STATE/files/$f" ]; then
+            mkdir -p "$(dirname "$CONFIG_HOME/$f")"
+            rm -f -- "$CONFIG_HOME/$f"
+            cp -P -- "$STATE/files/$f" "$CONFIG_HOME/$f"
+        fi
+    done
+    rm -rf "$STATE/files" "$STATE/keys" "$STATE/active"
+}
+
+case "${1:-}" in
+    sway) apply_sway ;;
+    gnome) restore_gnome ;;
+    status)
+        if [ -e "$STATE/active" ]; then
+            echo "Sway look applied (GNOME values saved in $STATE)"
+        else
+            echo "GNOME values in place"
+        fi
+        ;;
+    *) echo "usage: rice-theme sway|gnome|status" >&2; exit 2 ;;
+esac
