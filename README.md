@@ -68,8 +68,7 @@ extensions, your `midnight.jpg` wallpaper and a dark slate accent. It does not r
 | `shell/bashrc-fastfetch-snippet.sh` | appended to `~/.bashrc` only with `--fastfetch-shell` | `install-sway.sh` |
 | `scripts/` | run from the repo folder; keep the folder for uninstalling | you |
 
-`shell/zshrc-fastfetch-snippet.sh` is kept in the repo but not installed. `.gitignore` and `.gitattributes`
-only affect Git. If a folder under `~/.config` is a symlink into this repo, files that are already linked are
+`shell/zshrc-fastfetch-snippet.sh` is kept in the repo but not installed. If a folder under `~/.config` is a symlink into this repo, files that are already linked are
 left alone.
 
 ## Framework 13 Pro
