@@ -14,7 +14,7 @@ if [ "$1" = "--restore" ]; then
     [ -f "$STATE" ] || exit 0
     IMG="$(cat "$STATE")"
 else
-    IMG="$(realpath -- "$1")"
+    IMG="$(realpath -s -- "$1")"
 fi
 
 [ -f "$IMG" ] || exit 1
