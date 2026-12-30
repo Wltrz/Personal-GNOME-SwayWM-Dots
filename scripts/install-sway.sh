@@ -17,7 +17,7 @@ BIBATA_SHA="7d3495864e5bbef02f5e77de760b2905903b63c71495a78ef6306d19a3b556d8"
 
 PACKAGES=(
     sway sway-config-fedora sway-systemd swaybg swayidle waybar wofi alacritty dunst gtklock
-    quickshell grim slurp brightnessctl wireplumber nm-connection-editor blueman
+    quickshell qt6-qtimageformats grim slurp brightnessctl wireplumber nm-connection-editor blueman
     fastfetch btop cava cmatrix xdg-desktop-portal-wlr lxqt-policykit
     xdg-user-dirs libnotify dconf curl tar xz fontconfig playerctl python3
 )
