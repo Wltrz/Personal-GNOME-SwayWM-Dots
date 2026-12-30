@@ -100,7 +100,12 @@ MenuWindow {
 
     // ---- UI ----
     WheelHandler {
-        onWheel: event => root.step(event.angleDelta.y < 0 ? 1 : -1)
+        onWheel: event => {
+            const a = event.angleDelta
+            root.wheelAcc += Math.abs(a.x) > Math.abs(a.y) ? a.x : a.y
+            while (root.wheelAcc >= 120)  { root.step(-1); root.wheelAcc -= 120 }
+            while (root.wheelAcc <= -120) { root.step(1);  root.wheelAcc += 120 }
+        }
     }
 
     Item {
