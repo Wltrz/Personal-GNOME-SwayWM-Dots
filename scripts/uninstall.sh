@@ -77,6 +77,15 @@ undo_sway() {
             warn "Closing fastfetch marker not found in ~/.bashrc; edit that block by hand."
         fi
     fi
+    if [ -f "$STATE_DIR/sway.swapped-config" ]; then
+        if [ "$REMOVE_PACKAGES" != 1 ]; then
+            log "To restore the upstream Sway config: sudo dnf swap sway-config-fedora sway-config-upstream"
+        elif run sudo dnf swap sway-config-fedora sway-config-upstream; then
+            [ "$DRY_RUN" = 1 ] || rm -f "$STATE_DIR/sway.swapped-config"
+        else
+            warn "The Sway config package was not swapped back."
+        fi
+    fi
     remove_packages sway
 }
 
