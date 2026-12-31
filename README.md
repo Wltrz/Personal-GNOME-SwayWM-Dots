@@ -320,8 +320,7 @@ sudo dnf upgrade --refresh      # [admin] system, Sway and Dash to Dock
 - While in Sway, changes you make to theme, font, icon or cursor settings are reverted to the GNOME values at
   the next GNOME login. Edited GTK CSS copies are saved in `~/.local/state/swayrice/theme/previous/`.
 - Apps that start in the first moments of a GNOME login may still read the Sway look; restart them.
-- Live (video) wallpapers need `mpvpaper`, which is not installed here. Still wallpapers work without it.
-- As in your original config, tray applets from XDG autostart are not started in Sway.
+- Live (video) wallpapers need `mpvpaper`, which is not installed here, and the picker lists images only. With `mpvpaper` installed, run `sh ~/.config/quickshell/menus/scripts/set-live-wallpaper.sh /path/to/video.mp4` (`--stop` to stop). Still wallpapers work without it.- As in your original config, tray applets from XDG autostart are not started in Sway.
 - Your settings ask for the `Adwaita-dark` GTK theme; whether that name resolves on Fedora 45 was not checked.
 - The Blueman applet is prevented from autostarting in GNOME (only if its system entry has no session filter).
 - Not every package name was checked against Fedora 45 one by one. dnf stops on an unknown name before
