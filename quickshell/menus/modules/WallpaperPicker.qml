@@ -23,6 +23,7 @@ MenuWindow {
     // ---- state ----
     readonly property int count: files.count
     property int current: 0      // selected index
+    property real pos: 0         // animated carousel position
     property real wheelAcc: 0    // collects small scroll events
     property bool snap: false    // true = jump without animating
 
