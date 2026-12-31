@@ -53,6 +53,10 @@ undo_sway() {
     local theme="$REPO_DIR/bin/rice-theme" d
     run bash "$theme" gnome
     restore_files sway
+    local wall="${XDG_CACHE_HOME:-$HOME/.cache}/quickshell-menus/wallpaper"
+    if [ "$(cat "$wall" 2>/dev/null || true)" = "$HOME/Pictures/Background/midnight.jpg" ]; then
+        run rm -f -- "$wall"
+    fi
     if [ -f "$STATE_DIR/sway.dirs" ]; then
         while IFS= read -r d; do
             case "$d" in
