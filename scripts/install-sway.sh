@@ -61,6 +61,10 @@ trap 'rm -rf "$tmp"' EXIT
 if rpm -q sway-config-upstream >/dev/null 2>&1; then
     log "[admin] replacing sway-config-upstream with sway-config-fedora"
     run sudo dnf swap sway-config-upstream sway-config-fedora
+    if [ "$DRY_RUN" != 1 ]; then
+        mkdir -p "$STATE_DIR"
+        : > "$STATE_DIR/sway.swapped-config"
+    fi
 fi
 pkg_install sway "${PACKAGES[@]}"
 
