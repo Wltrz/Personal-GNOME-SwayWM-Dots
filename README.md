@@ -4,6 +4,8 @@ Two sessions for one user on a Framework 13 Pro: a GNOME profile (Dash to Dock +
 monochrome Sway rice. You pick the session on the normal GDM login screen. GNOME and GDM stay installed
 and in charge of login.
 
+https://www.reddit.com/r/LinuxPorn/comments/1xpnepa/new_fedora_workstation_rice_looking_great/
+
 **Status (checked 2026-12-25):** scripts linted and run against a throwaway home folder with mocked Fedora
 commands on Ubuntu; the Sway config was launched in a headless Sway 1.9 session. **Nothing here has been run on
 Fedora, in a real GNOME session, on Sway 1.12, or on Framework hardware.** Preview with `--dry-run` first.
