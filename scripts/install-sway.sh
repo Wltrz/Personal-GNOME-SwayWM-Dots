@@ -185,6 +185,7 @@ new_local_conf() {
     if [ -n "$variant" ] && [ "$variant" != "(unset)" ]; then
         echo "    xkb_variant \"$variant\""
     fi
+    if [ -n "$options" ]; then echo "    xkb_options \"$options\""; fi
     echo "}"
     echo
     echo "# Without a scale, Sway draws at 1x. Output name: swaymsg -t get_outputs"
@@ -208,6 +209,13 @@ edited_local_conf() {
                    -e "s/^\( *\)xkb_layout .*/\1xkb_layout \"$LAYOUT\"/" "$out"
         else
             printf '\ninput type:keyboard {\n    xkb_layout "%s"\n}\n' "$LAYOUT" >> "$out"
+        fi
+    fi
+    if [[ "$LAYOUT" == *,* ]] && ! grep -q '^ *xkb_options .*grp:' "$out"; then
+        if grep -q '^ *xkb_options ' "$out"; then
+            sed -i 's/^\( *xkb_options \)"\(.*\)"/\1"\2,grp:alt_shift_toggle"/' "$out"
+        else
+            sed -i '/^ *xkb_layout /a\    xkb_options "grp:alt_shift_toggle"' "$out"
         fi
     fi
 }
