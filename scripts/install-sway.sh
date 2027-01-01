@@ -177,6 +177,10 @@ new_local_conf() {
     case "$layout" in
         ''|'(unset)'|'n/a') warn "No keyboard layout detected; using us. Change with --layout."; layout=us ;;
     esac
+    case "$options" in '(unset)'|'n/a') options="" ;; esac
+    if [[ "$layout" == *,* && "$options" != *grp:* ]]; then
+        options="${options:+$options,}grp:alt_shift_toggle"
+    fi
     if [ -z "$scale" ] && [ "$FRAMEWORK" = yes ]; then scale=1.6; fi
     echo "# Settings for this machine. install-sway.sh creates this file if missing;"
     echo "# --layout and --scale change only those lines."
