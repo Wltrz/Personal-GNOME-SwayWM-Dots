@@ -161,6 +161,13 @@ if [ "$FRAMEWORK" = yes ]; then
     log "Installing the Framework 13 Pro additions."
     put sway/framework13pro.conf "$CONFIG_HOME/sway/hardware.conf"
     put bin/rice-lid "$HOME/.local/bin/rice-lid" 755
+else
+    for f in "$CONFIG_HOME/sway/hardware.conf" "$HOME/.local/bin/rice-lid"; do
+        if [ -f "$f" ] && [ "$(manifest_row "$STATE_DIR/sway.manifest" "$f" | cut -f2)" = new ]; then
+            if [ "$DRY_RUN" != 1 ]; then backup_copy "$f"; fi
+            run rm -f -- "$f"
+        fi
+    done
 fi
 
 # --- machine-specific settings ------------------------------------------------
@@ -168,11 +175,12 @@ local_conf="$CONFIG_HOME/sway/local.conf"
 
 # Write a new file: layout from --layout or localectl, scale from --scale.
 new_local_conf() {
-    local layout="$LAYOUT" variant="" scale="$SCALE" status
+    local layout="$LAYOUT" variant="" scale="$SCALE" status options=""
     if [ -z "$layout" ]; then
         status="$(localectl status 2>/dev/null || true)"
         layout="$(printf '%s\n' "$status" | sed -n 's/^ *X11 Layout: *//p')"
         variant="$(printf '%s\n' "$status" | sed -n 's/^ *X11 Variant: *//p')"
+        options="$(printf '%s\n' "$status" | sed -n 's/^ *X11 Options: *//p')"
     fi
     case "$layout" in
         ''|'(unset)'|'n/a') warn "No keyboard layout detected; using us. Change with --layout."; layout=us ;;
